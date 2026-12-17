@@ -1,0 +1,53 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+
+#define MAX 50
+
+int main() {
+    setlocale(LC_CTYPE, "Rus");
+
+    int a[MAX][MAX];
+    int n;
+
+    printf("Введите размер квадратной матрицы n (1-%d): ", MAX);
+    scanf("%d", &n);
+
+    printf("Введите элементы матрицы %dx%d:\n", n, n);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("\nИсходная матрица:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            printf("%4d", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (int i = 0; i < n; i++) {
+        int max_j = 0;
+        for (int j = 1; j < n; j++) {
+            if (a[i][j] > a[i][max_j]) {
+                max_j = j;
+            }
+        }
+
+        int temp = a[i][i];
+        a[i][i] = a[i][max_j];
+        a[i][max_j] = temp;
+    }
+
+    printf("\nМатрица после обмена:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            printf("%4d", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
